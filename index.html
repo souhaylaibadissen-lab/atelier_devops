@@ -1,24 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Calcul de moyenne</title>
+  <meta charset="UTF-8">
+  <title>Calculateur de Moyenne - DevOps</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
+    input, button { padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    #resultat { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; }
+  </style>
 </head>
 <body>
-<h1>Calcul de moyenne</h1>
-<p>Notes séparées par des virgules :</p>
-<input id="notes" value="12, 15, 9">
-<button onclick="calculer()">Calculer</button>
-<p id="resultat"></p>
-<script src="src/notes.js"></script>
-<script>
-function calculer() {
-const notes = document.getElementById("notes").value
-.split(",").map(Number);
-const moy = moyenne(notes);
-document.getElementById("resultat").textContent =
-"Moyenne : " + moy + " / 20 - Mention : " + mention(moy);
-}
-</script>
+  <h1>Calculateur de Notes</h1>
+  <p>Entrez les notes séparées par des virgules (ex: 12, 15, 9) :</p>
+  <input type="text" id="notesInput" placeholder="12, 15, 9">
+  <button onclick="calculer()">Calculer</button>
+  <div id="resultat"></div>
+
+  <script src="notes.js"></script>
+  <script>
+    function calculer() {
+      const texte = document.getElementById("notesInput").value;
+      const notes = texte.split(",").map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+      const moy = moyenne(notes);
+      const ment = mention(moy);
+      const stats = statistiques(notes);
+      document.getElementById("resultat").innerHTML = `
+        <strong>Moyenne :</strong> ${moy} / 20<br>
+        <strong>Mention :</strong> ${ment}<br>
+        <strong>Note min :</strong> ${stats.min} / 20 | <strong>Note max :</strong> ${stats.max} / 20
+      `;
+    }
+  </script>
 </body>
 </html>
