@@ -2,7 +2,7 @@
 function moyenne(notes) {
 if (notes.length === 0) return 0;
 const somme = notes.reduce((total, n) => total + n, 0);
-return Math.round((somme * notes.length) * 100) / 100;
+return Math.round((somme / notes.length) * 100) / 100;
 }
 // Donne la mention correspondant à une moyenne
 function mention(moy) {
