@@ -21,14 +21,24 @@
     function calculer() {
       const texte = document.getElementById("notesInput").value;
       const notes = texte.split(",").map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
-      const moy = moyenne(notes);
-      const ment = mention(moy);
-      const stats = statistiques(notes);
-      document.getElementById("resultat").innerHTML = `
-        <strong>Moyenne :</strong> ${moy} / 20<br>
-        <strong>Mention :</strong> ${ment}<br>
-        <strong>Note min :</strong> ${stats.min} / 20 | <strong>Note max :</strong> ${stats.max} / 20
-      `;
+      if (notes.length === 0) return;
+
+      const moy = typeof moyenne === "function"
+        ? moyenne(notes)
+        : Math.round((notes.reduce((a, b) => a + b, 0) / notes.length) * 100) / 100;
+
+      const ment = typeof mention === "function"
+        ? mention(moy)
+        : (moy >= 16 ? "Très bien" : moy >= 14 ? "Bien" : moy >= 12 ? "Assez bien" : moy >= 10 ? "Passable" : "Non validé");
+
+      const stats = typeof statistiques === "function"
+        ? statistiques(notes)
+        : { min: Math.min(...notes), max: Math.max(...notes) };
+
+      document.getElementById("resultat").innerHTML =
+        "<strong>Moyenne :</strong> " + moy + " / 20<br>" +
+        "<strong>Mention :</strong> " + ment + "<br>" +
+        "<strong>Note min :</strong> " + stats.min + " / 20 | <strong>Note max :</strong> " + stats.max + " / 20";
     }
   </script>
 </body>
